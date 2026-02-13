@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 2 - Voxel Sandbox</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        :root {
+            --mc-bg: #1a1a1a;
+            --mc-dirt: #352922;
+        }
+
+        body, html { 
+            margin: 0; 
+            padding: 0;
+            overflow: hidden; 
+            background: var(--mc-bg); 
+            color: #fff; 
+            user-select: none;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #root {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+        }
+
+        canvas { display: block; outline: none; }
+        
+        .minecraft-font { font-family: 'Press Start 2P', cursive; }
+        
+        .minecraft-logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            color: #DDD;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            text-align: center;
+            line-height: 1.2;
+            text-shadow: 
+                0 4px 0 #555,
+                0 8px 10px rgba(0,0,0,0.5);
+            animation: logo-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes logo-bounce {
+            0%, 100% { transform: scale(1) rotate(-1deg); }
+            50% { transform: scale(1.05) rotate(1deg); }
+        }
+
+        .mc-input {
+            background: #000;
+            border: 4px solid #555;
+            color: #fff;
+            padding: 12px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            outline: none;
+            width: 100%;
+        }
+        .mc-input:focus { border-color: #fff; }
+        
+        .mc-btn {
+            background: #7a7a7a;
+            border-bottom: 4px solid #000;
+            box-shadow: inset -2px -2px 0px #333, inset 2px 2px 0px #aaa;
+            transition: all 0.1s;
+            cursor: pointer;
+            text-shadow: 2px 2px 0px #333;
+            position: relative;
+        }
+        .mc-btn:hover { background: #8b8b8b; border-color: #fff; }
+        .mc-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+        .bg-minecraft-dirt {
+            background-color: var(--mc-dirt);
+            background-image: url('https://minecraft.net/static/theme/img/background/bg-dirt.png');
+            background-repeat: repeat;
+            background-size: 64px;
+            image-rendering: pixelated;
+        }
+
+        /* Scrollbar estilo Minecraft */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #333; border: 2px solid #555; }
+        ::-webkit-scrollbar-thumb { background: #8b8b8b; border: 2px solid #fff; }
+
+        @keyframes progress { 0% { width: 0%; } 100% { width: 100%; } }
+        .animate-progress { animation: progress 2s ease-in-out infinite; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "three/": "https://esm.sh/three@^0.182.0/",
+    "three": "https://esm.sh/three@^0.182.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "peerjs": "https://esm.sh/peerjs@^1.5.5",
+    "simplex-noise": "https://esm.sh/simplex-noise@^4.0.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
